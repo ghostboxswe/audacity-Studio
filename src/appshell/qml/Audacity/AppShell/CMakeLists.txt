@@ -40,6 +40,8 @@ qt_add_qml_module(appshell_qml
         windowdroparea.h
         welcomedialogmodel.cpp
         welcomedialogmodel.h
+        windowstogglestoolbarmodel.cpp
+        windowstogglestoolbarmodel.h
     QML_FILES
         AboutDialog.qml
         AboutDialogAudacityTab.qml
@@ -90,6 +92,7 @@ qt_add_qml_module(appshell_qml
         shared/internal/ThemeSample.qml
         WelcomeDialog.qml
         WindowContent.qml
+        WindowsTogglesToolBar.qml
     RESOURCES
         FirstLaunchSetup/resources/ClipVisuals_ClassicClips.png
         FirstLaunchSetup/resources/ClipVisuals_ColorfulClips.png

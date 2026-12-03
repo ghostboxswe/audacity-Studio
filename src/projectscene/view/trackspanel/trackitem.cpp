@@ -54,6 +54,12 @@ void TrackItem::init(const trackedit::Track& track)
         emit iconChanged();
     }
 
+    const QColor color = projectSceneConfiguration()->clipColor(track.colorIndex).toQColor();
+    if (m_trackColor != color) {
+        m_trackColor = color;
+        emit trackColorChanged();
+    }
+
     m_isFocused = trackNavigationController()->focusedTrack() == m_trackId;
     emit isFocusedChanged();
 }
@@ -111,6 +117,11 @@ void TrackItem::setIsFocused(bool focused)
 
     m_isFocused = focused;
     emit isFocusedChanged();
+}
+
+QColor TrackItem::trackColor() const
+{
+    return m_trackColor;
 }
 
 void TrackItem::setTitle(QString title)

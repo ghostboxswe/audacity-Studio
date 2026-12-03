@@ -78,6 +78,19 @@ ListItemBlank {
     background.anchors.bottomMargin: bottomSeparator.thickness
     background.radius: 4
 
+    Rectangle {
+        id: channelColorBar
+
+        anchors.left: parent.left
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        anchors.bottomMargin: bottomSeparator.thickness
+        width: 3
+
+        color: Boolean(root.item) ? root.item.trackColor : "transparent"
+        visible: color.alpha > 0
+    }
+
     signal renameTrackRequested
     signal duplicateRequested
     signal deleteRequested

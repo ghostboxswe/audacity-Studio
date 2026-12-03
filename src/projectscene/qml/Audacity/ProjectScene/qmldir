@@ -7,6 +7,7 @@ WorkspacesToolBar 1.0 toolbars/WorkspacesToolBar.qml
 RealtimeEffectListItem 1.0 trackspanel/RealtimeEffectListItem.qml
 RealtimeEffectListItemButtonBackground 1.0 trackspanel/RealtimeEffectListItemButtonBackground.qml
 TracksPanel 1.0 trackspanel/TracksPanel.qml
+MixerPanel 1.0 trackspanel/MixerPanel.qml
 KnobControl 1.0 trackspanel/audio/KnobControl.qml
 TrackEffectList 1.0 trackspanel/TrackEffectList.qml
 TrackEffectsSection 1.0 trackspanel/TrackEffectsSection.qml

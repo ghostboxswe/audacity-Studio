@@ -68,7 +68,7 @@ void AppShellConfiguration::init()
     settings()->setDefaultValue(WELCOME_DIALOG_LAST_SHOWN_VERSION_KEY, Val("0.0.0"));
     settings()->setDefaultValue(WELCOME_DIALOG_LAST_SHOWN_INDEX, Val(-1));
 
-    settings()->setDefaultValue(STARTUP_MODE_TYPE, Val(StartupModeType::StartEmpty));
+    settings()->setDefaultValue(STARTUP_MODE_TYPE, Val(StartupModeType::ContinueLastSession));
     // settings()->setDefaultValue(STARTUP_SCORE_PATH, Val(projectConfiguration()->myFirstProjectPath().toStdString()));
 
     fileSystem()->makePath(sessionDataPath());

@@ -140,7 +140,7 @@ DockPage {
         tracksNavModel.activateDefaultNavigation()
     }
 
-    readonly property int verticalPanelDefaultWidth: 281
+    readonly property int verticalPanelDefaultWidth: 340
 
     readonly property int horizontalPanelMinHeight: 100
     readonly property int horizontalPanelMaxHeight: 520
@@ -165,6 +165,27 @@ DockPage {
     readonly property var horizontalPanelDropDestinations: [root.panelTopDropDestination, root.panelBottomDropDestination]
 
     mainToolBars: [
+        DockToolBar {
+            id: windowsTogglesToolBar
+
+            objectName: "windowsTogglesToolBar"
+            title: qsTrc("appshell", "Window toggles")
+
+            floatable: false
+            closable: false
+            resizable: false
+            separatorsVisible: false
+
+            alignment: DockToolBarAlignment.Left
+            contentBottomPadding: 2
+
+            compactPriorityOrder: 3
+
+            WindowsTogglesToolBar {
+                navigationPanel.section: root.topToolKeyNavSec
+                navigationPanel.order: 1
+            }
+        },
         DockToolBar {
             id: projectToolBar
 
@@ -239,6 +260,9 @@ DockPage {
             objectName: pageModel.playbackToolBarName()
             title: qsTrc("appshell", "Play toolbar")
 
+            floatable: false
+            closable: false
+
             dropDestinations: [root.toolBarTopDropDestination, root.toolBarBottomDropDestination]
 
             minimumWidth: 300
@@ -303,7 +327,7 @@ DockPage {
             signal add(type: int)
 
             objectName: pageModel.tracksPanelName()
-            title: qsTrc("appshell", "Tracks")
+            title: qsTrc("appshell", "Channel rack")
 
             closable: false
             floatable: false
@@ -492,6 +516,30 @@ DockPage {
             HistoryPanel {
                 navigationSection: historyPanel.navigationSection
                 navigationOrderStart: historyPanel.contentNavigationPanelOrderStart
+            }
+        },
+        DockPanel {
+            id: mixerPanel
+
+            objectName: pageModel.mixerPanelName()
+            title: qsTrc("appshell", "Mixer")
+
+            navigationSection: root.navigationPanelSec(mixerPanel.location)
+
+            closable: true
+            floatable: true
+
+            height: 150
+            minimumHeight: 90
+            maximumHeight: 400
+
+            groupName: root.horizontalPanelsGroup
+            location: Location.Bottom
+
+            visible: true
+
+            MixerPanel {
+                anchors.fill: parent
             }
         }
     ]

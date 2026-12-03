@@ -4,6 +4,7 @@
 #pragma once
 
 #include <QObject>
+#include <QColor>
 #include <QMetaType>
 
 #include "async/asyncable.h"
@@ -14,6 +15,8 @@
 #include "trackedit/internal/itracknavigationcontroller.h"
 
 #include "ui/view/iconcodes.h"
+
+#include "iprojectsceneconfiguration.h"
 
 #include "trackedit/dom/track.h"
 #include "trackedit/trackedittypes.h"
@@ -32,10 +35,12 @@ class TrackItem : public QObject, public muse::Contextable, public muse::async::
 
     Q_PROPERTY(bool isSelected READ isSelected NOTIFY isSelectedChanged)
     Q_PROPERTY(bool isFocused READ isFocused NOTIFY isFocusedChanged)
+    Q_PROPERTY(QColor trackColor READ trackColor NOTIFY trackColorChanged)
 
     muse::ContextInject<trackedit::ITrackeditInteraction> trackeditInteraction{ this };
     muse::ContextInject<trackedit::ISelectionController> selectionController{ this };
     muse::ContextInject<trackedit::ITrackNavigationController> trackNavigationController{ this };
+    muse::GlobalInject<projectscene::IProjectSceneConfiguration> projectSceneConfiguration;
 
 public:
     explicit TrackItem(QObject* parent = nullptr);
@@ -56,6 +61,8 @@ public:
     bool isFocused() const;
     void setIsFocused(bool focused);
 
+    QColor trackColor() const;
+
 protected:
     virtual bool isAudible() const = 0;
 
@@ -70,12 +77,14 @@ signals:
 
     void isSelectedChanged();
     void isFocusedChanged();
+    void trackColorChanged();
 
 protected:
     trackedit::TrackId m_trackId = -1;
     trackedit::TrackType m_trackType = trackedit::TrackType::Undefined;
     QString m_title;
     muse::ui::IconCode::Code m_icon = muse::ui::IconCode::Code::NONE;
+    QColor m_trackColor;
 
     bool m_isSelected = false;
     bool m_isFocused = false;
